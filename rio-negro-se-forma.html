@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Río Negro se Forma — Programa Provincial de Formación Joven para la Industria del GNL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --bg-2:#f0f7f0;
+  --bg-3:#e0ede0;
+  --ink:#0c1e0c;
+  --ink-2:#3a5a3a;
+  --ink-3:#6a8a6a;
+  --line:#c2dcc2;
+  --line-2:#90be90;
+  --steel:#4a7a4a;
+  --blue:#1a6030;
+  --cyan:#2e9e50;
+  --flame:#1a6030;
+  --flame-2:#2a9040;
+  --green:#1e8c3a;
+  --warn:#b45a00;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+  background-image:
+    linear-gradient(rgba(26,96,48,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,96,48,.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.mono{font-family:'JetBrains Mono',monospace}
+.display{font-family:'Archivo Black',sans-serif;letter-spacing:-.02em}
+
+/* ====== TOP BAR ====== */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1400px;margin:0 auto;padding:14px 32px;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.brand-mark{width:32px;height:32px;background:var(--flame);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);position:relative;display:flex;align-items:center;justify-content:center}
+.brand-mark::after{content:"";width:10px;height:10px;background:var(--bg);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.nav{display:flex;gap:28px;font-size:13px;font-weight:500}
+.nav a{color:var(--ink-2);text-decoration:none;transition:color .2s}
+.nav a:hover{color:var(--flame-2)}
+.status-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);display:flex;align-items:center;gap:6px}
+.status-dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ====== HERO ====== */
+.hero{
+  min-height:100vh;padding:120px 32px 80px;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero-inner{max-width:1400px;margin:0 auto;width:100%;position:relative;z-index:2}
+.hero-meta{
+  display:flex;gap:16px;align-items:center;margin-bottom:32px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-3);
+}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.hero-meta .sep{width:24px;height:1px;background:var(--line-2)}
+.hero h1{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(48px,9vw,128px);
+  line-height:.92;
+  letter-spacing:-.03em;
+  margin-bottom:32px;
+  text-transform:uppercase;
+}
+.hero h1 .flame{color:var(--flame);display:inline-block;position:relative}
+.hero h1 .outline{
+  -webkit-text-stroke:2px var(--ink);
+  color:transparent;
+}
+.hero-lead{
+  font-size:clamp(18px,2vw,24px);
+  max-width:720px;color:var(--ink-2);margin-bottom:48px;font-weight:300;
+}
+.hero-lead strong{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:64px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 28px;font-family:'Manrope',sans-serif;font-weight:600;font-size:14px;
+  text-decoration:none;letter-spacing:.02em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:all .2s;
+}
+.btn-primary{background:var(--flame);color:var(--bg)}
+.btn-primary:hover{background:var(--flame-2);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--flame);color:var(--flame-2)}
+.btn-arrow{transition:transform .2s}
+.btn:hover .btn-arrow{transform:translateX(4px)}
+
+/* Hero stats */
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-top:1px solid var(--line);
+  padding-top:32px;
+}
+.stat{padding:0 24px;border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0;border-left:none}
+.stat-num{font-family:'Archivo Black',sans-serif;font-size:clamp(28px,3.5vw,48px);line-height:1;color:var(--ink);margin-bottom:8px}
+.stat-num .unit{color:var(--flame);font-size:.5em;margin-left:4px}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+
+/* Hero decorative pipeline */
+.pipeline-bg{
+  position:absolute;right:-100px;top:50%;transform:translateY(-50%);
+  width:600px;height:600px;opacity:.4;pointer-events:none;
+}
+.pipeline-bg svg{width:100%;height:100%}
+
+/* ====== SECTIONS ====== */
+section{padding:120px 32px;position:relative}
+.section-inner{max-width:1400px;margin:0 auto}
+.section-head{margin-bottom:64px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.section-tag{
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--flame);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-tag::before{content:"";width:32px;height:1px;background:var(--flame)}
+.section-title{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(36px,5vw,72px);line-height:.95;letter-spacing:-.02em;
+  text-transform:uppercase;max-width:900px;
+}
+.section-subtitle{color:var(--ink-2);max-width:480px;font-size:16px}
+
+/* ====== PROBLEMA ====== */
+.problem{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.problem-text p{font-size:18px;color:var(--ink-2);margin-bottom:20px;font-weight:300}
+.problem-text p strong{color:var(--ink);font-weight:600}
+.problem-quote{
+  border-left:3px solid var(--flame);padding:24px 32px;
+  background:var(--bg-3);margin-top:32px;
+}
+.problem-quote p{font-style:italic;color:var(--ink);font-size:18px;margin-bottom:12px}
+.problem-quote .attr{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+
+.risk-card{
+  background:var(--bg);border:1px solid var(--line-2);padding:32px;
+  position:relative;overflow:hidden;
+}
+.risk-card::before{
+  content:"";position:absolute;top:0;right:0;
+  width:4px;height:100%;background:var(--warn);opacity:.7;
+}
+.risk-card h3{font-family:'Archivo Black',sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:20px;color:var(--warn)}
+.risk-list{list-style:none}
+.risk-list li{
+  padding:14px 0;border-top:1px dashed var(--line);
+  display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--ink-2);
+}
+.risk-list li:first-child{border-top:none}
+.risk-list li::before{
+  content:counter(risk-counter,decimal-leading-zero);counter-increment:risk-counter;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--flame);
+  font-weight:700;min-width:24px;padding-top:3px;
+}
+.risk-list{counter-reset:risk-counter}
+
+/* ====== PROGRAMA / 4 EJES ====== */
+.axes{counter-reset:axis}
+.axes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.axis{background:var(--bg);padding:48px 40px;position:relative;transition:background .3s}
+.axis:hover{background:var(--bg-2)}
+.axis-num{
+  font-family:'Archivo Black',sans-serif;font-size:72px;line-height:1;color:var(--line-2);
+  margin-bottom:24px;display:block;
+}
+.axis:hover .axis-num{color:var(--flame)}
+.axis h3{font-family:'Archivo Black',sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:16px}
+.axis p{color:var(--ink-2);font-size:15px;font-weight:300;line-height:1.7}
+.axis-tag{
+  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--flame-2);padding:4px 8px;border:1px solid var(--flame-2);
+  margin-top:20px;text-transform:uppercase;letter-spacing:.08em;
+}
+
+/* ====== TEST VOCACIONAL ====== */
+.test{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.test-card{
+  max-width:760px;margin:0 auto;background:var(--bg-3);
+  border:1px solid var(--line-2);padding:48px;position:relative;
+}
+.test-progress{display:flex;gap:8px;margin-bottom:32px}
+.test-progress .dot{flex:1;height:4px;background:var(--line-2);transition:background .3s}
+.test-progress .dot.active{background:var(--flame)}
+.test-progress .dot.done{background:var(--flame-2)}
+.question-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.question-text{font-family:'Archivo Black',sans-serif;font-size:28px;line-height:1.2;margin-bottom:32px;text-transform:uppercase;letter-spacing:-.01em}
+.options{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.option{
+  padding:18px 24px;background:var(--bg-2);border:1px solid var(--line);
+  cursor:pointer;transition:all .2s;text-align:left;color:var(--ink);
+  font-family:inherit;font-size:15px;font-weight:500;display:flex;align-items:center;gap:16px;
+}
+.option:hover{border-color:var(--flame);background:var(--bg)}
+.option .key{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);min-width:24px}
+.option:hover .key{color:var(--flame)}
+.test-nav{display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-3)}
+.test-nav button{background:none;border:none;color:var(--ink-3);cursor:pointer;font-family:inherit;font-size:inherit;text-transform:uppercase;letter-spacing:.08em}
+.test-nav button:hover:not(:disabled){color:var(--flame)}
+.test-nav button:disabled{opacity:.3;cursor:not-allowed}
+
+/* Result */
+.test-result{display:none}
+.test-result.show{display:block}
+.result-header{text-align:center;margin-bottom:32px}
+.result-tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--flame);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.result-title{font-family:'Archivo Black',sans-serif;font-size:40px;line-height:1;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:16px;color:var(--flame-2)}
+.result-desc{color:var(--ink-2);font-size:16px;max-width:520px;margin:0 auto}
+.result-careers{margin-top:32px}
+.result-careers h4{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.career-list{display:flex;flex-direction:column;gap:8px}
+.career-list .item{padding:14px 20px;background:var(--bg-2);border-left:3px solid var(--flame);font-size:15px}
+.career-list .item .where{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);margin-top:4px;display:block}
+
+/* ====== BUSCADOR DE CARRERAS ====== */
+.careers-search{
+  display:flex;gap:12px;margin-bottom:32px;flex-wrap:wrap;
+}
+.search-input{
+  flex:1;min-width:240px;padding:16px 20px;background:var(--bg-2);
+  border:1px solid var(--line-2);color:var(--ink);
+  font-family:'JetBrains Mono',monospace;font-size:14px;
+}
+.search-input:focus{outline:none;border-color:var(--flame)}
+.filter-chip{
+  padding:14px 20px;background:var(--bg-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-family:'JetBrains Mono',monospace;font-size:12px;
+  text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:all .2s;
+}
+.filter-chip:hover,.filter-chip.active{background:var(--flame);color:var(--bg);border-color:var(--flame)}
+
+.career-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.career-card{
+  background:var(--bg-2);border:1px solid var(--line);padding:28px;
+  transition:all .2s;position:relative;cursor:pointer;
+}
+.career-card:hover{border-color:var(--flame);transform:translateY(-2px)}
+.career-card .cat{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--flame);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.career-card h4{font-family:'Archivo Black',sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:12px}
+.career-card p{color:var(--ink-2);font-size:14px;font-weight:300;line-height:1.6;margin-bottom:20px}
+.career-meta{display:flex;gap:16px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;border-top:1px dashed var(--line);padding-top:14px}
+.career-meta .v{color:var(--ink);font-weight:600}
+.career-meta span{display:flex;flex-direction:column;gap:2px}
+
+/* ====== TIMELINE ====== */
+.timeline{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.timeline-track{
+  position:relative;padding:40px 0;
+}
+.timeline-line{
+  position:absolute;top:50%;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--line-2) 0%,var(--flame) 50%,var(--line-2) 100%);
+}
+.timeline-events{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:24px;position:relative;
+}
+.tl-event{position:relative;text-align:center;padding-top:90px}
+.tl-event::before{
+  content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:20px;height:20px;background:var(--bg);border:3px solid var(--flame);
+  border-radius:50%;z-index:2;
+}
+.tl-event.now::before{background:var(--flame);box-shadow:0 0 24px var(--flame)}
+.tl-event .year{font-family:'Archivo Black',sans-serif;font-size:32px;color:var(--flame-2);margin-bottom:8px}
+.tl-event .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.tl-event .desc{font-size:13px;color:var(--ink-2);line-height:1.5}
+.tl-event.now .year{color:var(--flame)}
+
+/* ====== INSCRIPCIÓN ====== */
+.signup{background:var(--bg);position:relative;overflow:hidden}
+.signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.signup-text h2{font-family:'Archivo Black',sans-serif;font-size:clamp(36px,5vw,64px);line-height:.95;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:24px}
+.signup-text h2 .flame{color:var(--flame)}
+.signup-text p{color:var(--ink-2);font-size:18px;font-weight:300;margin-bottom:24px}
+.signup-stats{display:flex;gap:32px;margin-top:32px}
+.signup-stats .item .n{font-family:'Archivo Black',sans-serif;font-size:40px;color:var(--flame-2);line-height:1}
+.signup-stats .item .l{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+
+.form-card{background:var(--bg-2);border:1px solid var(--line-2);padding:40px}
+.form-card .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--flame);text-transform:uppercase;letter-spacing:.1em;margin-bottom:24px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.form-group input,.form-group select{
+  width:100%;padding:14px 16px;background:var(--bg);border:1px solid var(--line-2);
+  color:var(--ink);font-family:'Manrope',sans-serif;font-size:15px;
+}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--flame)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.signup-btn{
+  width:100%;padding:18px;background:var(--flame);color:var(--bg);
+  border:none;font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;
+  text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:background .2s;
+}
+.signup-btn:hover{background:var(--flame-2)}
+.signup-success{display:none;text-align:center;padding:40px 20px}
+.signup-success.show{display:block}
+.signup-success .check{font-family:'Archivo Black',sans-serif;font-size:36px;color:var(--green);margin-bottom:16px;letter-spacing:.05em}
+.signup-success h3{font-family:'Archivo Black',sans-serif;font-size:24px;text-transform:uppercase;margin-bottom:12px}
+
+/* ====== FOOTER ====== */
+footer{padding:80px 32px 40px;background:var(--bg-2);border-top:1px solid var(--line)}
+.footer-inner{max-width:1400px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px}
+.footer-brand h3{font-family:'Archivo Black',sans-serif;font-size:24px;text-transform:uppercase;margin-bottom:16px}
+.footer-brand p{color:var(--ink-2);font-size:14px;font-weight:300}
+.footer-col h4{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--flame);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.footer-col a{display:block;color:var(--ink-2);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color .2s}
+.footer-col a:hover{color:var(--flame-2)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:32px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;flex-wrap:wrap;gap:16px}
+.author-card{background:var(--bg-3);border:1px solid var(--line-2);padding:20px;margin-top:24px}
+.author-card .l{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.author-card .v{color:var(--ink);font-size:14px;font-weight:600}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width:900px){
+  .nav{display:none}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:16px 0}
+  .stat{padding:16px 16px;border-left:none;border-top:1px solid var(--line)}
+  .stat:nth-child(odd){border-right:1px solid var(--line)}
+  .problem-grid,.signup-grid{grid-template-columns:1fr;gap:48px}
+  .axes-grid{grid-template-columns:1fr}
+  .timeline-events{grid-template-columns:1fr;gap:48px}
+  .timeline-line{left:50%;top:0;bottom:0;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--line-2) 0%,var(--flame) 50%,var(--line-2) 100%)}
+  .tl-event{padding-top:0;padding-left:60px;text-align:left}
+  .tl-event::before{left:24px;top:8px;transform:none}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  .form-row{grid-template-columns:1fr}
+  section{padding:80px 24px}
+  .hero{padding:100px 24px 60px}
+  .test-card{padding:32px 24px}
+  .question-text{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== TOPBAR ====== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span>Río Negro Se Forma</span>
+    </div>
+    <nav class="nav">
+      <a href="#problema">El problema</a>
+      <a href="#programa">El programa</a>
+      <a href="#test">Test vocacional</a>
+      <a href="#carreras">Carreras</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#inscripcion">Sumate</a>
+    </nav>
+    <div class="status-tag">
+      <span class="status-dot"></span>
+      <span>PROYECTO ACTIVO · 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="pipeline-bg">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1a6030" stop-opacity=".6"/>
+          <stop offset="100%" stop-color="#2a9040" stop-opacity=".2"/>
+        </linearGradient>
+      </defs>
+      <circle cx="200" cy="200" r="180" fill="none" stroke="url(#g1)" stroke-width="1"/>
+      <circle cx="200" cy="200" r="140" fill="none" stroke="#c2dcc2" stroke-width="1" stroke-dasharray="2,6"/>
+      <circle cx="200" cy="200" r="100" fill="none" stroke="#c2dcc2" stroke-width="1"/>
+      <path d="M 50 200 L 350 200" stroke="#1a6030" stroke-width="2" opacity=".4"/>
+      <path d="M 200 50 L 200 350" stroke="#1a6030" stroke-width="2" opacity=".4"/>
+      <circle cx="200" cy="200" r="8" fill="#1a6030"/>
+      <circle cx="200" cy="200" r="20" fill="none" stroke="#1a6030" stroke-width="1" opacity=".5"/>
+      <text x="200" y="40" text-anchor="middle" fill="#6a8a6a" font-family="JetBrains Mono" font-size="10">N · ARGENTINA LNG</text>
+      <text x="200" y="370" text-anchor="middle" fill="#6a8a6a" font-family="JetBrains Mono" font-size="10">S · PUNTA COLORADA</text>
+      <text x="30" y="204" fill="#6a8a6a" font-family="JetBrains Mono" font-size="10">O</text>
+      <text x="365" y="204" fill="#6a8a6a" font-family="JetBrains Mono" font-size="10">E</text>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span class="mono">PROVINCIA DE RÍO NEGRO</span>
+      <span class="sep"></span>
+      <span class="mono">PROPUESTA CIUDADANA</span>
+      <span class="sep"></span>
+      <span class="mono">DOC. RN-GNL-001</span>
+    </div>
+
+    <h1>
+      El gas es de<br>
+      Río Negro.<br>
+      <span class="flame">El trabajo</span><br>
+      <span class="outline">también</span>
+    </h1>
+
+    <p class="hero-lead">
+      Argentina LNG va a generar <strong>miles de empleos calificados</strong> en la próxima década.
+      Si no preparamos a la juventud rionegrina <strong>ahora</strong>, esos puestos los van a ocupar
+      trabajadores de otras provincias y del exterior.
+      <br><br>
+      <strong>Río Negro se Forma</strong> es el programa que evita que eso pase.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#test" class="btn btn-primary">
+        Hacer el test vocacional
+        <span class="btn-arrow">→</span>
+      </a>
+      <a href="#programa" class="btn btn-ghost">
+        Conocer el programa
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">12<span class="unit">MT</span></div>
+        <div class="stat-label">GNL anual<br>previsto</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">526<span class="unit">KM</span></div>
+        <div class="stat-label">Gasoducto<br>dedicado</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">25<span class="unit">M USD</span></div>
+        <div class="stat-label">Aporte<br>comunitario inicial</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24<span class="unit">M USD/año</span></div>
+        <div class="stat-label">Aporte anual<br>en operación</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROBLEMA ====== -->
+<section class="problem" id="problema">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">01 · Diagnóstico</div>
+        <h2 class="section-title">Una oportunidad histórica con un riesgo concreto</h2>
+      </div>
+      <p class="section-subtitle">
+        El acuerdo firmado el 12 de febrero de 2026 pone a Río Negro como puerta de salida del gas argentino al mundo. Pero la promesa de "empleo rionegrino" no se cumple sola.
+      </p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-text">
+        <p>
+          La construcción y operación del proyecto requiere <strong>perfiles altamente especializados</strong>:
+          soldadores con certificación internacional, técnicos en instrumentación, operadores de planta de
+          licuefacción, electricistas industriales, especialistas en seguridad e higiene, profesionales
+          en logística portuaria.
+        </p>
+        <p>
+          Hoy, un estudiante de Cinco Saltos, Viedma o San Antonio Oeste <strong>no tiene información clara</strong>
+          sobre qué estudiar, dónde formarse, ni cuándo empezar para llegar a tiempo a la ola de contrataciones.
+        </p>
+        <p>
+          La Decisión Final de Inversión está prevista para la <strong>segunda mitad de 2026</strong>.
+          Tenemos entre 18 y 36 meses para actuar.
+        </p>
+
+        <div class="problem-quote">
+          <p>"Defendemos que cada inversión se traduzca en trabajo y oportunidades para los rionegrinos."</p>
+          <div class="attr">— Gobernador Alberto Weretilneck</div>
+        </div>
+      </div>
+
+      <div class="risk-card">
+        <h3>El riesgo si no actuamos</h3>
+        <ul class="risk-list">
+          <li>Las empresas operadoras traen trabajadores formados de otras provincias o del exterior.</li>
+          <li>La juventud rionegrina queda relegada a tareas de baja calificación durante la construcción.</li>
+          <li>El "compre local" y la "prioridad rionegrina" quedan en el discurso.</li>
+          <li>La oferta educativa provincial llega tarde, cuando ya están cubiertos los puestos clave.</li>
+          <li>Se repite el patrón histórico: el recurso es de la provincia, pero la riqueza se va.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROGRAMA (EJES) ====== -->
+<section class="axes" id="programa">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">02 · La propuesta</div>
+        <h2 class="section-title">Cuatro ejes de trabajo, un solo objetivo</h2>
+      </div>
+      <p class="section-subtitle">
+        Garantizar que los jóvenes rionegrinos lleguen formados, informados y a tiempo a las contrataciones de Argentina LNG.
+      </p>
+    </div>
+
+    <div class="axes-grid">
+      <div class="axis">
+        <span class="axis-num">01</span>
+        <h3>Relevamiento y diagnóstico</h3>
+        <p>Mapeo de los perfiles que va a demandar Argentina LNG en construcción y operación, comparando con proyectos similares en Qatar, Australia y EE. UU. Cruce con la oferta educativa rionegrina actual para detectar brechas concretas.</p>
+        <span class="axis-tag">Mes 1–3</span>
+      </div>
+      <div class="axis">
+        <span class="axis-num">02</span>
+        <h3>Comunicación y orientación</h3>
+        <p>Ciclo de charlas en escuelas secundarias de toda la provincia, con foco en 4° y 5° año. Material informativo, videos breves y campaña en redes orientada a jóvenes de 15 a 24 años. Visitas guiadas a obras cuando se habilite la fase constructiva.</p>
+        <span class="axis-tag">Mes 2–12</span>
+      </div>
+      <div class="axis">
+        <span class="axis-num">03</span>
+        <h3>Plataforma digital provincial</h3>
+        <p>Un único sitio oficial con información actualizada: carreras, becas, cursos, requisitos, fechas, testimonios. Buscador por localidad. Test de orientación vocacional. Inscripción a charlas. Esto que estás viendo ahora es el prototipo.</p>
+        <span class="axis-tag">Mes 4–6</span>
+      </div>
+      <div class="axis">
+        <span class="axis-num">04</span>
+        <h3>Articulación educativa</h3>
+        <p>Mesa permanente con Ministerio de Educación de Río Negro, UNRN, terciarios y Fundación YPF. Creación o fortalecimiento de tecnicaturas específicas. Programa provincial de becas. Convenios de prácticas profesionalizantes con las operadoras.</p>
+        <span class="axis-tag">Mes 6–12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TEST VOCACIONAL ====== -->
+<section class="test" id="test">
+  <div class="section-inner">
+    <div class="section-head" style="justify-content:center;text-align:center">
+      <div>
+        <div class="section-tag" style="justify-content:center">03 · Herramienta</div>
+        <h2 class="section-title" style="text-align:center">¿Y vos, dónde encajás en la industria del GNL?</h2>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <div id="quiz">
+        <div class="test-progress" id="progress">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="question-num" id="qnum">Pregunta 01 de 05</div>
+        <h3 class="question-text" id="qtext"></h3>
+        <div class="options" id="qopts"></div>
+        <div class="test-nav">
+          <button id="btnPrev" disabled>← Anterior</button>
+          <span id="qmeta" class="mono"></span>
+        </div>
+      </div>
+
+      <div class="test-result" id="result">
+        <div class="result-header">
+          <div class="result-tag">Resultado del test</div>
+          <h3 class="result-title" id="rTitle"></h3>
+          <p class="result-desc" id="rDesc"></p>
+        </div>
+        <div class="result-careers">
+          <h4>Carreras y oficios sugeridos en Río Negro</h4>
+          <div class="career-list" id="rCareers"></div>
+        </div>
+        <div style="text-align:center;margin-top:32px">
+          <button class="btn btn-ghost" onclick="resetQuiz()">↻ Hacer otra vez</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BUSCADOR DE CARRERAS ====== -->
+<section id="carreras">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">04 · Carreras y oficios</div>
+        <h2 class="section-title">Lo que Argentina LNG va a necesitar</h2>
+      </div>
+      <p class="section-subtitle">
+        Perfiles laborales relevados de proyectos GNL comparables a nivel internacional, cruzados con la oferta educativa de Río Negro.
+      </p>
+    </div>
+
+    <div class="careers-search">
+      <input type="text" class="search-input" id="search" placeholder="Buscar oficio o carrera...">
+      <button class="filter-chip active" data-filter="all">Todos</button>
+      <button class="filter-chip" data-filter="construccion">Construcción</button>
+      <button class="filter-chip" data-filter="operacion">Operación</button>
+      <button class="filter-chip" data-filter="apoyo">Apoyo</button>
+    </div>
+
+    <div class="career-grid" id="careerGrid"></div>
+  </div>
+</section>
+
+<!-- ====== TIMELINE ====== -->
+<section class="timeline" id="cronograma">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">05 · Cronograma</div>
+        <h2 class="section-title">La ventana es ahora</h2>
+      </div>
+      <p class="section-subtitle">
+        Hoja de ruta del proyecto Argentina LNG y los momentos en que se necesitará cada perfil. Empezar a formarse antes es la diferencia entre acceder a un puesto calificado o quedar afuera.
+      </p>
+    </div>
+
+    <div class="timeline-track">
+      <div class="timeline-line"></div>
+      <div class="timeline-events">
+        <div class="tl-event now">
+          <div class="year">2026</div>
+          <div class="label">Decisión Final de Inversión</div>
+          <div class="desc">Firma del acuerdo YPF–Eni–XRG. Empieza la ventana para formarse. <strong>Estamos acá.</strong></div>
+        </div>
+        <div class="tl-event">
+          <div class="year">2027</div>
+          <div class="label">Ingeniería y obras tempranas</div>
+          <div class="desc">Comienzan obras de gasoducto y planta de fraccionamiento. Demanda inicial de oficios de construcción.</div>
+        </div>
+        <div class="tl-event">
+          <div class="year">2028</div>
+          <div class="label">Pico de construcción</div>
+          <div class="desc">Máxima demanda de soldadores, montadores, electricistas industriales, técnicos en SHS.</div>
+        </div>
+        <div class="tl-event">
+          <div class="year">2029</div>
+          <div class="label">Pre-operación</div>
+          <div class="desc">Llegada de unidades flotantes. Se contratan operadores de planta y técnicos en instrumentación.</div>
+        </div>
+        <div class="tl-event">
+          <div class="year">2030+</div>
+          <div class="label">Operación comercial</div>
+          <div class="desc">Empleo permanente durante toda la vida útil del proyecto. Mantenimiento, logística, monitoreo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== INSCRIPCIÓN ====== -->
+<section class="signup" id="inscripcion">
+  <div class="section-inner">
+    <div class="signup-grid">
+      <div class="signup-text">
+        <div class="section-tag">06 · Sumate</div>
+        <h2>Sumate al<br>programa <span class="flame">desde tu localidad</span></h2>
+        <p>
+          Si sos estudiante secundario, terciario, universitario, o sos docente, equipo de orientación o referente comunitario, dejanos tus datos. Te vamos a contactar para charlas, talleres y becas que se vayan abriendo en tu zona.
+        </p>
+        <p style="font-size:14px;color:var(--ink-3)">
+          <strong style="color:var(--ink-2)">Nota:</strong> esta es una propuesta ciudadana en etapa de presentación. Los datos cargados aquí no se envían a ningún sistema externo; sirven como demostración del funcionamiento de la plataforma para las autoridades.
+        </p>
+
+        <div class="signup-stats">
+          <div class="item">
+            <div class="n" id="counter1">0</div>
+            <div class="l">Inscriptos (demo)</div>
+          </div>
+          <div class="item">
+            <div class="n">39</div>
+            <div class="l">Localidades alcanzables</div>
+          </div>
+          <div class="item">
+            <div class="n">12</div>
+            <div class="l">Perfiles relevados</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="tag">// Formulario de pre-inscripción</div>
+        <form id="signupForm" onsubmit="return submitForm(event)">
+          <div class="form-group">
+            <label for="nombre">Nombre y apellido</label>
+            <input type="text" id="nombre" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edad">Edad</label>
+              <input type="number" id="edad" min="13" max="99" required>
+            </div>
+            <div class="form-group">
+              <label for="localidad">Localidad</label>
+              <input type="text" id="localidad" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="perfil">¿Quién sos?</label>
+            <select id="perfil" required>
+              <option value="">Elegí una opción</option>
+              <option>Estudiante secundario</option>
+              <option>Estudiante terciario / universitario</option>
+              <option>Docente</option>
+              <option>Equipo de orientación escolar</option>
+              <option>Referente comunitario</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="interes">¿Qué te interesa más?</label>
+            <select id="interes" required>
+              <option value="">Elegí una opción</option>
+              <option>Oficios de construcción (soldadura, montaje)</option>
+              <option>Operación de planta y procesos</option>
+              <option>Electricidad e instrumentación</option>
+              <option>Logística y transporte</option>
+              <option>Seguridad e higiene</option>
+              <option>Todavía no sé, quiero orientación</option>
+            </select>
+          </div>
+          <button type="submit" class="signup-btn">Sumarme al programa →</button>
+        </form>
+
+        <div class="signup-success" id="signupSuccess">
+          <div class="check">OK</div>
+          <h3>¡Listo!</h3>
+          <p style="color:var(--ink-2)">Tu inscripción quedó registrada en la demo del programa. Cuando esto se ponga en marcha de verdad, te vamos a contactar para charlas y becas en tu localidad.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Río Negro Se Forma</h3>
+        <p>Programa Provincial de Orientación y Formación Joven para la Industria del GNL. Una propuesta ciudadana para que la oportunidad de Argentina LNG se traduzca en trabajo real para los jóvenes rionegrinos.</p>
+        <div class="author-card">
+          <div class="l">Propuesta presentada por</div>
+          <div class="v">Matteo Alday</div>
+          <div class="l" style="margin-top:10px">Contacto</div>
+          <div class="v">aldaymateo552@gmail.com</div>
+          <div class="l" style="margin-top:10px">Quién soy</div>
+          <div class="v" style="font-weight:400;font-size:13px;color:var(--ink-2);line-height:1.6;margin-top:4px">
+            Soy de Cinco Saltos, Río Negro. Estoy en los últimos meses de la carrera de Desarrollo Web en la UNCo. Me apasionan los proyectos con impacto real — por eso desarrollé esta plataforma como propuesta para el Gobernador Alberto Weretilneck, convencido de que la tecnología puede ayudar a conectar a la juventud rionegrina con la oportunidad que trae Argentina LNG.
+          </div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>El proyecto</h4>
+        <a href="#problema">Diagnóstico</a>
+        <a href="#programa">Los 4 ejes</a>
+        <a href="#cronograma">Cronograma</a>
+      </div>
+      <div class="footer-col">
+        <h4>Herramientas</h4>
+        <a href="#test">Test vocacional</a>
+        <a href="#carreras">Carreras y oficios</a>
+        <a href="#inscripcion">Inscripción</a>
+      </div>
+      <div class="footer-col">
+        <h4>Fuentes</h4>
+        <a href="https://argentina-lng.ypf.com/" target="_blank" rel="noopener">argentina-lng.ypf.com</a>
+        <a href="#" onclick="return false">Acuerdo Provincial YPF / GNL</a>
+        <a href="#" onclick="return false">Comunicado Gobierno RN · 12/02/2026</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>// PROPUESTA CIUDADANA · 2026 · RÍO NEGRO</span>
+      <span>DOC. RN-GNL-001 · VER 1.0</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ====== TEST VOCACIONAL ======
+const questions = [
+  {
+    q: "¿Con qué te sentís más cómodo trabajando?",
+    opts: [
+      {t:"Con las manos, herramientas, materiales", v:"construccion"},
+      {t:"Con máquinas, paneles, instrumentos", v:"operacion"},
+      {t:"Con datos, planos, documentos", v:"apoyo"},
+      {t:"Coordinando con otra gente, en equipo", v:"logistica"}
+    ]
+  },
+  {
+    q: "¿Dónde te imaginás laburando?",
+    opts: [
+      {t:"Al aire libre, en obra", v:"construccion"},
+      {t:"Dentro de una planta industrial", v:"operacion"},
+      {t:"En oficina técnica con visitas a campo", v:"apoyo"},
+      {t:"En depósitos, puertos, rutas", v:"logistica"}
+    ]
+  },
+  {
+    q: "¿Qué materia te gustaba más o se te daba mejor?",
+    opts: [
+      {t:"Taller, tecnología, dibujo técnico", v:"construccion"},
+      {t:"Física, química", v:"operacion"},
+      {t:"Matemática, informática", v:"apoyo"},
+      {t:"Geografía, economía", v:"logistica"}
+    ]
+  },
+  {
+    q: "¿Cuánto tiempo estás dispuesto a estudiar antes de empezar a trabajar?",
+    opts: [
+      {t:"Quiero capacitarme rápido (6 a 18 meses)", v:"construccion"},
+      {t:"Una tecnicatura corta (2 a 3 años)", v:"operacion"},
+      {t:"Una carrera más larga, vale la pena", v:"apoyo"},
+      {t:"Lo que haga falta, soy flexible", v:"logistica"}
+    ]
+  },
+  {
+    q: "¿Qué te motiva más?",
+    opts: [
+      {t:"Ver con mis ojos lo que construí", v:"construccion"},
+      {t:"Manejar procesos complejos, sentir control", v:"operacion"},
+      {t:"Que mi trabajo sea valorado por especialista", v:"apoyo"},
+      {t:"Resolver problemas, mover cosas", v:"logistica"}
+    ]
+  }
+];
+
+const results = {
+  construccion: {
+    title: "Perfil: Oficios industriales de construcción",
+    desc: "Vas para el lado de los oficios pesados: soldadura especializada, montaje mecánico, calderería, electricidad industrial. La fase constructiva de Argentina LNG (2027-2029) va a demandar miles de estos puestos.",
+    careers: [
+      {n:"Soldador 6G (cañería de alta presión)", w:"Escuelas técnicas + cursos de certificación · Cipolletti, Roca, Viedma"},
+      {n:"Montador / Calderero industrial", w:"Centros de Formación Profesional (CFP) provinciales"},
+      {n:"Electricista industrial", w:"Tecnicatura · UTN regional / Escuelas técnicas RN"},
+      {n:"Tubero industrial", w:"Cursos UOCRA + Fundación YPF"}
+    ]
+  },
+  operacion: {
+    title: "Perfil: Operación de planta y procesos",
+    desc: "Te van bien los procesos, los sistemas, la lógica industrial. Estos perfiles entran en la fase de pre-operación (2029) y se quedan durante toda la vida útil del proyecto. Son los empleos más estables y mejor pagos.",
+    careers: [
+      {n:"Técnico en instrumentación y control", w:"Tecnicatura · UNRN, UTN regional"},
+      {n:"Operador de planta de licuefacción", w:"Capacitación específica + Fundación YPF"},
+      {n:"Técnico químico industrial", w:"Tecnicatura · Universidades de la región"},
+      {n:"Técnico en mantenimiento mecánico", w:"Escuelas técnicas + tecnicaturas"}
+    ]
+  },
+  apoyo: {
+    title: "Perfil: Ingeniería, datos y apoyo técnico",
+    desc: "Pensás analítico, te gustan los datos y la documentación. Estos perfiles son menos numerosos pero clave en toda la cadena: ingeniería, calidad, monitoreo, sistemas, medio ambiente.",
+    careers: [
+      {n:"Ingeniería en Petróleo y Gas", w:"UNRN · UTN · UNCo"},
+      {n:"Ingeniería Industrial / Química", w:"UTN regional · UNCo"},
+      {n:"Técnico en seguridad e higiene", w:"Tecnicatura · varias instituciones RN"},
+      {n:"Técnico ambiental / monitoreo", w:"UNRN · institutos terciarios"}
+    ]
+  },
+  logistica: {
+    title: "Perfil: Logística, transporte y servicios",
+    desc: "Sos más de coordinar, mover, organizar. La cadena de Argentina LNG necesita gente en puerto, transporte pesado, abastecimiento, gestión. Empleo durante toda la vida del proyecto, con mucha rotación y oportunidades de crecimiento.",
+    careers: [
+      {n:"Técnico en logística y transporte", w:"Terciarios · institutos en Roca y Viedma"},
+      {n:"Operador de equipos pesados y portuarios", w:"CFP + cursos específicos"},
+      {n:"Administración industrial / abastecimiento", w:"Tecnicaturas universitarias"},
+      {n:"Chofer profesional categoría E", w:"Cursos habilitantes provinciales"}
+    ]
+  }
+};
+
+let currentQ = 0;
+let answers = [];
+
+function renderQuestion(){
+  const q = questions[currentQ];
+  document.getElementById('qnum').textContent = `Pregunta ${String(currentQ+1).padStart(2,'0')} de ${String(questions.length).padStart(2,'0')}`;
+  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('qmeta').textContent = `// ${currentQ+1}/${questions.length}`;
+  const opts = document.getElementById('qopts');
+  opts.innerHTML = '';
+  q.opts.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'option';
+    b.innerHTML = `<span class="key">0${i+1}</span> <span>${o.t}</span>`;
+    b.onclick = ()=>selectOption(o.v);
+    opts.appendChild(b);
+  });
+  // progress
+  document.querySelectorAll('#progress .dot').forEach((d,i)=>{
+    d.classList.remove('active','done');
+    if(i<currentQ) d.classList.add('done');
+    if(i===currentQ) d.classList.add('active');
+  });
+  document.getElementById('btnPrev').disabled = currentQ===0;
+}
+
+function selectOption(v){
+  answers[currentQ] = v;
+  if(currentQ < questions.length - 1){
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+document.getElementById('btnPrev').onclick = ()=>{
+  if(currentQ>0){currentQ--;renderQuestion()}
+};
+
+function showResult(){
+  // tally
+  const count = {};
+  answers.forEach(a=>{count[a]=(count[a]||0)+1});
+  const winner = Object.keys(count).reduce((a,b)=>count[a]>count[b]?a:b);
+  const r = results[winner];
+  document.getElementById('quiz').style.display='none';
+  const res = document.getElementById('result');
+  res.classList.add('show');
+  document.getElementById('rTitle').textContent = r.title;
+  document.getElementById('rDesc').textContent = r.desc;
+  const cl = document.getElementById('rCareers');
+  cl.innerHTML='';
+  r.careers.forEach(c=>{
+    const d = document.createElement('div');
+    d.className='item';
+    d.innerHTML = `<strong>${c.n}</strong><span class="where">→ ${c.w}</span>`;
+    cl.appendChild(d);
+  });
+}
+
+function resetQuiz(){
+  currentQ=0;answers=[];
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('quiz').style.display='block';
+  renderQuestion();
+}
+
+renderQuestion();
+
+// ====== BUSCADOR DE CARRERAS ======
+const careers = [
+  {n:"Soldador 6G",c:"construccion",d:"Soldadura especializada de cañerías de alta presión. Certificación internacional. Salario alto, demanda fuerte durante 2027-2029.",f:"6 a 18 meses",w:"CFP + Fundación YPF",s:"Construcción"},
+  {n:"Montador industrial",c:"construccion",d:"Armado y montaje de estructuras y equipos pesados en planta. Trabajo de campo con turnos extendidos.",f:"1 a 2 años",w:"Escuelas técnicas, CFP",s:"Construcción"},
+  {n:"Electricista industrial",c:"construccion",d:"Instalación y mantenimiento eléctrico en planta industrial. Imprescindible en construcción y operación.",f:"2 a 3 años",w:"Tecnicatura · UTN, escuelas",s:"Construcción"},
+  {n:"Operador de planta GNL",c:"operacion",d:"Conducción y monitoreo del proceso de licuefacción. Trabajo en turnos rotativos, alta responsabilidad.",f:"2 a 3 años + capacitación",w:"Tecnicatura + Fundación YPF",s:"Operación"},
+  {n:"Técnico en instrumentación",c:"operacion",d:"Mantenimiento de sensores, válvulas y sistemas de control automatizado. Perfil escaso, muy demandado.",f:"2 a 3 años",w:"UNRN · UTN regional",s:"Operación"},
+  {n:"Técnico químico industrial",c:"operacion",d:"Control de calidad y procesos en planta de fraccionamiento. Combinación de laboratorio y campo.",f:"3 años",w:"Universidades de la región",s:"Operación"},
+  {n:"Mantenimiento mecánico",c:"operacion",d:"Mantenimiento preventivo y correctivo de equipos rotantes. Empleo permanente durante vida útil del proyecto.",f:"2 a 3 años",w:"Escuelas técnicas, tecnicaturas",s:"Operación"},
+  {n:"Ingeniería en Petróleo y Gas",c:"apoyo",d:"Carrera universitaria larga, pero con altísima inserción y posibilidad de crecimiento jerárquico rápido.",f:"5 años",w:"UNRN · UTN · UNCo",s:"Apoyo"},
+  {n:"Técnico en seguridad e higiene",c:"apoyo",d:"Prevención de riesgos laborales en obra y planta. Obligatorio por normativa, demanda constante.",f:"2 a 3 años",w:"Varias tecnicaturas RN",s:"Apoyo"},
+  {n:"Técnico ambiental",c:"apoyo",d:"Monitoreo de impacto ambiental y cumplimiento normativo. Especialmente relevante por el contexto del proyecto.",f:"3 años",w:"UNRN · terciarios",s:"Apoyo"},
+  {n:"Logística y transporte",c:"apoyo",d:"Gestión de cadena de abastecimiento, puerto, transporte pesado. Mucha rotación, oportunidades de carrera.",f:"2 a 3 años",w:"Terciarios Roca, Viedma",s:"Apoyo"},
+  {n:"Operador de equipos pesados",c:"apoyo",d:"Manejo de grúas, autoelevadores, equipos de obra. Cursos cortos con licencia habilitante.",f:"6 a 12 meses",w:"CFP + cursos específicos",s:"Apoyo"}
+];
+
+function renderCareers(filter='all', search=''){
+  const grid = document.getElementById('careerGrid');
+  grid.innerHTML='';
+  const s = search.toLowerCase().trim();
+  const filtered = careers.filter(c=>{
+    const matchFilter = filter==='all' || c.c===filter;
+    const matchSearch = !s || c.n.toLowerCase().includes(s) || c.d.toLowerCase().includes(s);
+    return matchFilter && matchSearch;
+  });
+  if(filtered.length===0){
+    grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--ink-3);font-family:JetBrains Mono">// No hay resultados para esta búsqueda</div>';
+    return;
+  }
+  filtered.forEach(c=>{
+    const card = document.createElement('div');
+    card.className = 'career-card';
+    card.innerHTML = `
+      <div class="cat">${c.s}</div>
+      <h4>${c.n}</h4>
+      <p>${c.d}</p>
+      <div class="career-meta">
+        <span><span>Formación</span><span class="v">${c.f}</span></span>
+        <span><span>Dónde</span><span class="v">${c.w}</span></span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('search').oninput = e=>{
+  const active = document.querySelector('.filter-chip.active').dataset.filter;
+  renderCareers(active, e.target.value);
+};
+document.querySelectorAll('.filter-chip').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCareers(btn.dataset.filter, document.getElementById('search').value);
+  };
+});
+renderCareers();
+
+// ====== INSCRIPCIÓN ======
+function submitForm(e){
+  e.preventDefault();
+  document.getElementById('signupForm').style.display='none';
+  document.getElementById('signupSuccess').classList.add('show');
+  // Increment counter visually
+  const c = document.getElementById('counter1');
+  let n = parseInt(c.textContent);
+  const interval = setInterval(()=>{
+    n++;
+    c.textContent = n;
+    if(n>=1) clearInterval(interval);
+  }, 50);
+  return false;
+}
+
+// Animate the counter on load
+window.addEventListener('load',()=>{
+  // simulate some inscriptions for demo feel
+  const c = document.getElementById('counter1');
+  let n = 0;
+  const target = 0;
+  c.textContent = target;
+});
+</script>
+</body>
+</html>
